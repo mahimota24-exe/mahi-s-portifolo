@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahlet Nega | Student Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+  --pink:#e85d91;
+  --pink-dark:#c94378;
+  --pink-light:#fff0f6;
+  --pink-soft:#ffd8e7;
+  --text:#38232c;
+  --muted:#765864;
+  --white:rgba(255,255,255,.82);
+  --border:rgba(201,67,120,.16);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:"DM Sans",Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 25%, rgba(255,255,255,.65) 0 2px, transparent 3px),
+    linear-gradient(135deg,#fff7fa 0%,#ffeaf2 48%,#ffdce9 100%);
+  background-attachment:fixed;
+  line-height:1.7;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:rgba(232,93,145,.12);
+  top:-180px;
+  right:-130px;
+  filter:blur(10px);
+  z-index:-1;
+}
+
+body:after{
+  content:"";
+  position:fixed;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:rgba(255,255,255,.55);
+  bottom:-180px;
+  left:-130px;
+  filter:blur(15px);
+  z-index:-1;
+}
+
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  width:100%;
+  padding:18px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,247,250,.72);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(201,67,120,.12);
+}
+
+.logo{
+  text-decoration:none;
+  color:var(--text);
+  font-size:1.35rem;
+  font-weight:700;
+  letter-spacing:-.5px;
+}
+
+.logo span{color:var(--pink);}
+
+nav{
+  display:flex;
+  gap:30px;
+}
+
+nav a{
+  text-decoration:none;
+  color:#65434f;
+  font-size:.92rem;
+  font-weight:600;
+  transition:.3s ease;
+}
+
+nav a:hover{color:var(--pink);}
+
+.hero{
+  min-height:92vh;
+  padding:90px 8%;
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  align-items:center;
+  gap:70px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 15px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:rgba(255,255,255,.58);
+  color:var(--pink-dark);
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:1.5px;
+  margin-bottom:22px;
+}
+
+.badge:before{
+  content:"";
+  width:7px;
+  height:7px;
+  background:var(--pink);
+  border-radius:50%;
+  box-shadow:0 0 0 5px rgba(232,93,145,.12);
+}
+
+h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(3.3rem,7vw,6.7rem);
+  line-height:.98;
+  letter-spacing:-3px;
+  max-width:800px;
+}
+
+h1 span{
+  color:var(--pink);
+  position:relative;
+}
+
+h1 span:after{
+  content:"";
+  position:absolute;
+  height:9px;
+  left:4px;
+  right:5px;
+  bottom:-5px;
+  border-radius:20px;
+  background:rgba(232,93,145,.18);
+  z-index:-1;
+}
+
+.hero-text{
+  max-width:650px;
+  margin-top:25px;
+  color:var(--muted);
+  font-size:1.08rem;
+}
+
+.buttons{
+  display:flex;
+  gap:15px;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  text-decoration:none;
+  padding:13px 23px;
+  border-radius:999px;
+  font-weight:700;
+  transition:.3s ease;
+}
+
+.btn-primary{
+  color:white;
+  background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+  box-shadow:0 14px 30px rgba(201,67,120,.25);
+}
+
+.btn-primary:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 35px rgba(201,67,120,.32);
+}
+
+.btn-outline{
+  color:var(--pink-dark);
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.55);
+}
+
+.btn-outline:hover{
+  transform:translateY(-4px);
+  background:white;
+}
+
+.profile{
+  position:relative;
+  max-width:390px;
+  margin:auto;
+}
+
+.profile-card{
+  padding:35px;
+  text-align:center;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:34px;
+  box-shadow:0 25px 70px rgba(105,43,65,.13);
+  backdrop-filter:blur(15px);
+}
+
+.initials{
+  width:175px;
+  height:175px;
+  margin:0 auto 22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color:white;
+  font-family:"Playfair Display",serif;
+  font-size:3.2rem;
+  background:
+    linear-gradient(145deg,#f69abd,#d8477d);
+  box-shadow:
+    0 0 0 12px rgba(255,255,255,.7),
+    0 20px 45px rgba(201,67,120,.25);
+}
+
+.profile-card h2{
+  font-size:1.6rem;
+  margin-bottom:4px;
+}
+
+.profile-card p{color:var(--muted);}
+
+.student-info{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+
+.info-pill{
+  padding:7px 12px;
+  background:#fff0f6;
+  color:var(--pink-dark);
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:700;
+}
+
+.float{
+  position:absolute;
+  padding:11px 15px;
+  background:white;
+  border-radius:15px;
+  box-shadow:0 15px 35px rgba(105,43,65,.12);
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--pink-dark);
+}
+
+.float.one{top:15px;right:-25px;}
+.float.two{bottom:35px;left:-30px;}
+
+section{
+  padding:105px 8%;
+}
+
+.section-heading{
+  max-width:700px;
+  margin-bottom:45px;
+}
+
+.eyebrow{
+  color:var(--pink-dark);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:2.5px;
+  margin-bottom:10px;
+}
+
+.section-heading h2{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(2.3rem,5vw,4rem);
+  line-height:1.05;
+}
+
+.section-heading p:last-child{
+  margin-top:15px;
+  color:var(--muted);
+}
+
+.about{
+  background:rgba(255,255,255,.27);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.card{
+  padding:32px;
+  min-height:240px;
+  background:rgba(255,255,255,.7);
+  border:1px solid var(--border);
+  border-radius:27px;
+  box-shadow:0 18px 50px rgba(105,43,65,.08);
+  transition:.4s ease;
+}
+
+.card:hover{
+  transform:translateY(-9px);
+  box-shadow:0 25px 60px rgba(105,43,65,.14);
+}
+
+.card-icon{
+  width:53px;
+  height:53px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:16px;
+  background:#ffe0ec;
+  font-size:1.35rem;
+  margin-bottom:20px;
+}
+
+.card h3{
+  font-size:1.15rem;
+  margin-bottom:10px;
+}
+
+.card p{color:var(--muted);}
+
+.football{
+  background:linear-gradient(135deg,#d94f83,#f18fb3);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+.football:before{
+  content:"⚽";
+  position:absolute;
+  font-size:16rem;
+  opacity:.08;
+  right:-35px;
+  bottom:-75px;
+  transform:rotate(-15deg);
+}
+
+.football .section-heading{
+  position:relative;
+  z-index:1;
+}
+
+.football .eyebrow,
+.football .section-heading p:last-child{
+  color:white;
+}
+
+.football .section-heading h2{color:white;}
+
+.football-content{
+  position:relative;
+  z-index:1;
+  max-width:850px;
+  padding:35px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:28px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);
+}
+
+.football-content p{
+  color:rgba(255,255,255,.9);
+  font-size:1.05rem;
+}
+
+.details{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.detail{
+  padding:25px;
+  background:rgba(255,255,255,.68);
+  border:1px solid var(--border);
+  border-radius:22px;
+}
+
+.detail span{
+  display:block;
+  color:var(--pink-dark);
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin-bottom:5px;
+}
+
+.detail strong{font-size:1.05rem;}
+
+.contact{
+  text-align:center;
+}
+
+.contact-box{
+  max-width:720px;
+  margin:auto;
+  padding:45px;
+  background:rgba(255,255,255,.75);
+  border:1px solid var(--border);
+  border-radius:30px;
+  box-shadow:0 20px 60px rgba(105,43,65,.1);
+}
+
+.contact-box h2{
+  font-family:"Playfair Display",serif;
+  font-size:2.6rem;
+}
+
+.contact-box p{
+  color:var(--muted);
+  margin:13px auto 25px;
+  max-width:550px;
+}
+
+footer{
+  padding:28px 8%;
+  text-align:center;
+  color:#87616d;
+  background:rgba(255,255,255,.42);
+  border-top:1px solid rgba(201,67,120,.1);
+  font-size:.82rem;
+}
+
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding-top:70px;
+  }
+
+  .hero-text{margin-left:auto;margin-right:auto;}
+  .buttons{justify-content:center;}
+  .profile{margin-top:20px;}
+  .grid{grid-template-columns:1fr 1fr;}
+}
+
+@media(max-width:650px){
+  .navbar{
+    padding:15px 5%;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  nav{
+    gap:17px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  nav a{font-size:.8rem;}
+
+  .hero,section{
+    padding-left:6%;
+    padding-right:6%;
+  }
+
+  h1{
+    font-size:3.3rem;
+    letter-spacing:-1.5px;
+  }
+
+  .grid,.details{grid-template-columns:1fr;}
+
+  .float.one{right:-5px;}
+  .float.two{left:-5px;}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .profile-card{
+    animation:cardFloat 5s ease-in-out infinite;
+  }
+
+  @keyframes cardFloat{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#home">Mahlet<span>.</span></a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#interests">Interests</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div>
+    <div class="badge">STUDENT PORTFOLIO</div>
+
+    <h1>Hello, I'm <span>Mahlet Nega</span></h1>
+
+    <p class="hero-text">
+      A Grade 11 student at Kings Academy who enjoys learning,
+      creating, and exploring new ideas through technology.
+      Welcome to my personal portfolio.
+    </p>
+
+    <div class="buttons">
+      <a class="btn btn-primary" href="#about">Explore My Story</a>
+      <a class="btn btn-outline" href="#interests">My Interests</a>
+    </div>
+  </div>
+
+  <div class="profile">
+    <div class="float one">Grade 11 ✨</div>
+    <div class="float two">⚽ Football</div>
+
+    <div class="profile-card">
+      <div class="initials">MN</div>
+      <h2>Mahlet Nega</h2>
+      <p>Kings Academy</p>
+
+      <div class="student-info">
+        <span class="info-pill">Grade 11</span>
+        <span class="info-pill">Student</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-heading">
+    <p class="eyebrow">ABOUT ME</p>
+    <h2>A little about who I am.</h2>
+    <p>
+      I am a student who is curious, motivated, and always interested
+      in learning something new.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="card-icon">🎓</div>
+      <h3>My Education</h3>
+      <p>
+        I am currently studying in Grade 11 Natural science at Kings Academy,
+        where I continue to grow my knowledge and skills.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">💻</div>
+      <h3>My Web Project</h3>
+      <p>
+        This portfolio is my web classroom project. I created it
+        to present myself and practice building a professional website.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🌱</div>
+      <h3>My Goal</h3>
+      <p>
+        I want to keep improving my skills, discover new opportunities,
+        and create projects that show my creativity.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="football" id="interests">
+  <div class="section-heading">
+    <p class="eyebrow">MY PASSION</p>
+    <h2>Football is more than a game. ⚽</h2>
+    <p>
+      One of my biggest interests is football.
+    </p>
+  </div>
+
+  <div class="football-content">
+    <p>
+      I enjoy football because it brings together teamwork, discipline,
+      energy, and competition. It is an activity that inspires me to
+      stay active, work with others, and enjoy every moment of the game.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="section-heading">
+    <p class="eyebrow">MY PROFILE</p>
+    <h2>About me.</h2>
+  </div>
+
+  <div class="details">
+    <div class="detail">
+      <span>FULL NAME</span>
+      <strong>Mahlet Nega</strong>
+    </div>
+
+    <div class="detail">
+      <span>GRADE</span>
+      <strong>Grade 11</strong>
+    </div>
+
+    <div class="detail">
+      <span>SCHOOL</span>
+      <strong>Kings Academy</strong>
+    </div>
+
+    <div class="detail">
+      <span>INTEREST</span>
+      <strong>Football ⚽</strong>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-box">
+    <p class="eyebrow">THANK YOU</p>
+    <h2>Thanks for visiting my portfolio.</h2>
+    <p>
+      This website was created as part of my web classroom project.
+      I hope you enjoyed learning a little about me.
+      contact me : mdemo2205@gmail.com
+    </p>
+    <a class="btn btn-primary" href="#home">Back to Top ↑</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Mahlet Nega • Grade 11 • Kings Academy</p>
+</footer>
+
+</body>
+</html>
